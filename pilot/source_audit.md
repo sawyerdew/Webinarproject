@@ -1,0 +1,19 @@
+# Pilot source audit
+
+This audit spot-checks extraction and technology attribution against primary sources. The comparisons below were used to tune the parser. They are not a statistical estimate of precision or recall.
+
+| Check | Finding | Source |
+| --- | --- | --- |
+| Individual and repeated webinars | Smokeball has separate CLE and customer webinar archives. Scoped cards preserve individual titles and archive dates. The pilot observed 44 distinct dated sessions across the trailing year. | [CLE and webinar archive](https://www.smokeball.com/on-demand-webinars) · [Client webinar archive](https://www.smokeball.com/on-demand-client-webinars-hub) |
+| Jointly hosted series and registration | Restaurant365 and Firehouse Subs list eight dated sessions with separate Zoom registration links. Speaker headings and the umbrella series page are excluded as separate sessions. Zoom is confirmed for registration. Live hosting is inferred from that registration signal. | [Firehouse Subs × R365 series](https://www.restaurant365.com/webinars/upcoming-webinars/firehouse-subs-r365-academy-sessions/) |
+| Original date versus recording | project44 labels individual broadcast dates and links to the recording experience. The agent preserves the labelled broadcast date and records the Zoom replay provider separately. | [A candid conversation on AI agents](https://www.project44.com/resources/a-candid-conversation-on-ai-agents/) |
+| Detail page and archive | Veracode’s archive links to individual events, including the November hybrid SAST webinar. The activity count is a minimum under the page budget. | [Hybrid SAST](https://www.veracode.com/resources/webinars/hybrid-sast-deterministic-ai/) |
+| Publication date ambiguity | A Palo Alto Networks replay page displays a date beside a sign-in prompt, without establishing the broadcast date. The replay can remain undated. A company-owned Katana help page uses an article byline and updated date. That date is also excluded from webinar counts. | [Palo Alto Networks replay](https://www.paloaltonetworks.com/resources/webcasts/the-engine-room-securing-ai-agents-in-the-enterprise-with-prisma-airs) · [Katana help article](https://support.katanamrp.com/en/articles/13044738-webinar-how-to-get-started-with-the-warehouse-management-add-on) |
+| Public video attribution | The Snyk channel states that its recording is a webinar. Its upload date is insufficient for activity ranking. Karbon identifies its short clip as repurposed material. The clip supports repurposing, and the separately verified full webinar appears in the evidence file with an unknown event date. | [Snyk recording](https://www.youtube.com/watch?v=71mMFsRZn7M) · [Karbon clip](https://www.youtube.com/watch?v=1M2dhkBbCxE) · [Karbon full webinar](https://karbonhq.com/resources/webinars/ai-training-for-accountants/) |
+| Wistia product separation | Wistia documents event URLs under `/live/events/` and ordinary media pages under separate paths. Test coverage checks that those signatures produce different technology evidence. | [Wistia recording documentation](https://support.wistia.com/en/articles/8288551-webinar-recording) |
+
+## Coverage gaps
+
+- Plex was blocked by an unavailable robots file. Agworld and ShipBob had limited webinar scope in accessible sources. A verified redirect alias recovered LogicGate’s official library, though the crawl found no dated webinars there.
+- Downloadable exports preserve the open errors and the off-site leads awaiting attribution. Gated pages, undated archives and site-specific formats lower the observed counts. The top accounts were spot-checked. The full export has not been manually audited row by row.
+- The pilot used no paid search or LLM calls. Its initial URLs came from company navigation and public search results. Public size evidence is available for only a subset of the panel. CRM suppression was unavailable, and no sellable-market list was generated.

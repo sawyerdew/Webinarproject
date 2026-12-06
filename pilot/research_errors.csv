@@ -1,0 +1,75 @@
+domain,stage,url,detail,first_seen,last_seen,resolved
+orca.security,page,https://orca.security/webinars,HTTP 404,2026-12-05T15:27:11+00:00,2026-12-05T15:27:53+00:00,0
+delinea.com,page,https://delinea.com/webinars,HTTP 404,2026-12-05T15:27:11+00:00,2026-12-05T15:27:53+00:00,0
+wiz.io,page,https://wiz.io/webinars,HTTP 404,2026-12-05T15:27:54+00:00,2026-12-05T15:27:54+00:00,0
+paloaltonetworks.com,page,https://paloaltonetworks.com/webinars,HTTP 404,2026-12-05T15:27:54+00:00,2026-12-05T15:27:54+00:00,0
+sentinelone.com,page,https://sentinelone.com/webinars,HTTP 404,2026-12-05T15:27:55+00:00,2026-12-05T15:27:55+00:00,0
+paloaltonetworks.com,page,https://paloaltonetworks.com/events/webinars,HTTP 404,2026-12-05T15:27:55+00:00,2026-12-05T15:27:55+00:00,0
+crowdstrike.com,page,https://crowdstrike.com/webinars,HTTP 404,2026-12-05T15:27:56+00:00,2026-12-05T15:27:56+00:00,0
+beyondtrust.com,page,https://www.beyondtrust.com/events/americas-remote-support-user-group-q2-25,HTTP 404,2026-12-05T15:27:56+00:00,2026-12-05T15:27:56+00:00,0
+paloaltonetworks.com,page,https://register.paloaltonetworks.com/future-proof-SOC-AI-automation-webinar-june-2026,robots.txt unavailable (HTTP 403) at https://register.paloaltonetworks.com/robots.txt,2026-12-05T15:27:56+00:00,2026-12-05T15:27:56+00:00,0
+paloaltonetworks.com,page,https://www.paloaltonetworks.com/sitemap.xml,Response exceeds byte limit,2026-12-05T15:27:57+00:00,2026-12-05T15:27:57+00:00,0
+beyondtrust.com,page,https://www.beyondtrust.com/events/beyondtrust-partner-roadshow-2025-and-youre-invited,HTTP 404,2026-12-05T15:27:57+00:00,2026-12-05T15:27:57+00:00,0
+orca.security,page,https://orca.security/resources/on-demand-webinar/the-future-of-cloud-security-2026-trends-and-insights-from-gigaom/,Redirect outside canonical domain/aliases: https://www.brighttalk.com/webcast/18490/656660,2026-12-05T15:27:58+00:00,2026-12-05T15:27:58+00:00,0
+sophos.com,page,https://sophos.com/webinars,HTTP 404,2026-12-05T15:27:58+00:00,2026-12-05T15:27:58+00:00,0
+sophos.com,page,https://sophos.com/en-us/webinars,HTTP 404,2026-12-05T15:27:58+00:00,2026-12-05T15:27:58+00:00,0
+orca.security,page,https://orca.security/resources/on-demand-webinar/ai-nhis-and-the-new-era-of-cloud-risk/,Redirect outside canonical domain/aliases: https://www.brighttalk.com/webcast/18490/651984,2026-12-05T15:27:59+00:00,2026-12-05T15:27:59+00:00,0
+orca.security,page,https://orca.security/resources/on-demand-webinar/hybrid-cloud-security-a-deep-dive-into-runtime-protection/,Redirect outside canonical domain/aliases: https://www.brighttalk.com/webcast/18490/650082,2026-12-05T15:27:59+00:00,2026-12-05T15:27:59+00:00,0
+fortinet.com,sitemap_discovery,https://www.fortinet.com/,robots.txt unavailable (HTTP 403) at https://www.fortinet.com/robots.txt,2026-12-05T15:28:04+00:00,2026-12-05T15:28:04+00:00,0
+fortinet.com,page,https://www.fortinet.com/,robots.txt unavailable (HTTP 403) at https://www.fortinet.com/robots.txt,2026-12-05T15:28:04+00:00,2026-12-05T15:28:04+00:00,0
+fortinet.com,page,https://fortinet.com/webinars,robots.txt unavailable (HTTP 403) at https://fortinet.com/robots.txt,2026-12-05T15:28:05+00:00,2026-12-05T15:28:05+00:00,0
+fortinet.com,page,https://www.fortinet.com/corporate/about-us/on-demand,robots.txt unavailable (HTTP 403) at https://www.fortinet.com/robots.txt,2026-12-05T15:28:06+00:00,2026-12-05T15:28:06+00:00,0
+snyk.io,page,https://snyk.io/webinars,HTTP 404,2026-12-05T15:28:07+00:00,2026-12-05T15:28:07+00:00,0
+netskope.com,page,https://netskope.com/webinars,HTTP 404,2026-12-05T15:28:07+00:00,2026-12-05T15:28:07+00:00,0
+fortinet.com,page,https://www.fortinet.com/corporate/about-us/events?typ=Webinars,robots.txt unavailable (HTTP 403) at https://www.fortinet.com/robots.txt,2026-12-05T15:28:08+00:00,2026-12-05T15:28:08+00:00,0
+fortinet.com,page,https://www.fortinet.com/uk/corporate/about-us/on-demand,robots.txt unavailable (HTTP 403) at https://www.fortinet.com/robots.txt,2026-12-05T15:28:09+00:00,2026-12-05T15:28:09+00:00,0
+logicgate.com,page,https://www.logicgate.com/,Redirect outside canonical domain/aliases: https://www.logicgate.ai/,2026-12-05T15:28:10+00:00,2026-12-05T15:28:10+00:00,1
+fortinet.com,page,https://www.fortinet.com/corporate/about-us/events?typ=On-Demand,robots.txt unavailable (HTTP 403) at https://www.fortinet.com/robots.txt,2026-12-05T15:28:10+00:00,2026-12-05T15:28:10+00:00,0
+rapid7.com,page,https://rapid7.com/webinars,HTTP 404,2026-12-05T15:28:11+00:00,2026-12-05T15:28:11+00:00,0
+logicgate.com,page,https://logicgate.com/webinars,HTTP 404,2026-12-05T15:28:12+00:00,2026-12-05T15:36:09+00:00,0
+qualys.com,page,https://qualys.com/webinars,Redirect outside canonical domain/aliases: https://www.brighttalk.com/channel/11673,2026-12-05T15:28:12+00:00,2026-12-05T15:28:12+00:00,0
+qualys.com,page,https://www.qualys.com/webinars/,Redirect outside canonical domain/aliases: https://www.brighttalk.com/channel/11673,2026-12-05T15:28:12+00:00,2026-12-05T15:28:12+00:00,0
+logicgate.com,page,https://www.logicgate.com/resources/webinars/,Redirect outside canonical domain/aliases: https://www.logicgate.ai/explore/webinars,2026-12-05T15:28:13+00:00,2026-12-05T15:28:13+00:00,1
+snyk.io,page,https://app.snyk.io/login,Unexpected HTML for robots.txt at https://app.snyk.io/robots.txt,2026-12-05T15:28:15+00:00,2026-12-05T15:28:15+00:00,0
+rubrik.com,page,https://rubrik.com/webinars,HTTP 404,2026-12-05T15:28:20+00:00,2026-12-05T15:28:20+00:00,0
+varonis.com,page,https://www.varonis.com/webinar/test-webinar,HTTP 404,2026-12-05T15:28:20+00:00,2026-12-05T15:28:20+00:00,0
+arcticwolf.com,page,https://arcticwolf.com/webinars,HTTP 404,2026-12-05T15:28:23+00:00,2026-12-05T15:28:23+00:00,0
+recordedfuture.com,page,https://recordedfuture.com/webinars,Unexpected HTML for robots.txt at https://recordedfuture.com/robots.txt,2026-12-05T15:28:24+00:00,2026-12-05T15:28:24+00:00,0
+appfolio.com,page,https://appfolio.com/webinars,HTTP 404,2026-12-05T15:28:28+00:00,2026-12-05T15:28:28+00:00,0
+buildertrend.com,page,https://conference.buildertrend.com/webinars/,ProxyError: 403 Forbidden,2026-12-05T15:28:29+00:00,2026-12-05T15:28:29+00:00,0
+rubrik.com,page,https://www.rubrik.com/resources/webinars/virtual/your-mission-critical-dev-tools-have-no-backup-your-dev-velocity-and-your-business-pays-the-price-sep-17,Redirect outside canonical domain/aliases: https://rubrik.ondemand.goldcast.io/on-demand/cb4b4725-ed2a-4767-a34e-8460989c879c,2026-12-05T15:28:30+00:00,2026-12-05T15:28:30+00:00,0
+entrata.com,page,https://entrata.com/webinars,HTTP 404,2026-12-05T15:28:30+00:00,2026-12-05T15:28:30+00:00,0
+entrata.com,page,https://www.entrata.com/webinars,HTTP 404,2026-12-05T15:28:30+00:00,2026-12-05T15:28:30+00:00,0
+entrata.com,page,https://www.entrata.com/resource/2026-state-of-multifamily-report-webinar,HTTP 404,2026-12-05T15:28:33+00:00,2026-12-05T15:28:33+00:00,0
+rubrik.com,page,https://www.rubrik.com/resources/webinars/virtual/2027-predictions-resilience-across-data-identity-and-ai-dec-09,Unexpected HTML for robots.txt at https://engage.rubrik.com/robots.txt,2026-12-05T15:28:33+00:00,2026-12-05T15:28:33+00:00,0
+rubrik.com,page,https://www.rubrik.com/resources/webinars/virtual/identity-is-the-front-door-your-files-are-what-s-behind-it-dec-08,Unexpected HTML for robots.txt at https://engage.rubrik.com/robots.txt,2026-12-05T15:28:34+00:00,2026-12-05T15:28:34+00:00,0
+rubrik.com,page,https://www.rubrik.com/resources/webinars/workshop/identity-resilience-workshop-dec-15,Unexpected HTML for robots.txt at https://engage.rubrik.com/robots.txt,2026-12-05T15:28:34+00:00,2026-12-05T15:28:34+00:00,0
+rubrik.com,page,https://www.rubrik.com/resources/webinars/workshop/rubrik-workshop-database-resilience-decoded-oct-28,Redirect outside canonical domain/aliases: https://goldcast.ondemand.goldcast.io/on-demand/2d084930-998f-4983-ba80-2fd8485e2c31,2026-12-05T15:28:37+00:00,2026-12-05T15:28:37+00:00,0
+rubrik.com,page,https://www.rubrik.com/resources/webinars/workshop/know-your-m365-recovery-time-a-live-assessment-workshop-oct-13,Redirect outside canonical domain/aliases: https://rubrik.ondemand.goldcast.io/on-demand/f637ade7-1098-4cfd-ba08-9e43de5bf0ba,2026-12-05T15:28:38+00:00,2026-12-05T15:28:38+00:00,0
+sevenrooms.com,page,https://sevenrooms.com/webinars,HTTP 404,2026-12-05T15:28:41+00:00,2026-12-05T15:28:41+00:00,0
+clio.com,page,https://www.clio.com/resources/webinars/,HTTP 404,2026-12-05T15:28:42+00:00,2026-12-05T15:28:42+00:00,0
+project44.com,page,https://project44.com/webinars,HTTP 404,2026-12-05T15:28:43+00:00,2026-12-05T15:28:43+00:00,0
+plex.com,sitemap_discovery,https://www.plex.com/,robots.txt unavailable (HTTP 503) at https://www.plex.com/robots.txt,2026-12-05T15:28:43+00:00,2026-12-05T15:28:43+00:00,0
+toasttab.com,page,https://toasttab.com/webinars,HTTP 404,2026-12-05T15:28:45+00:00,2026-12-05T15:28:45+00:00,0
+toasttab.com,page,https://pos.toasttab.com/webinars,HTTP 404,2026-12-05T15:28:45+00:00,2026-12-05T15:28:45+00:00,0
+katanamrp.com,page,https://katanamrp.com/webinar-preparing-for-tarifs/?trk=public_post_comment-text,HTTP 404,2026-12-05T15:28:46+00:00,2026-12-05T15:28:46+00:00,0
+project44.com,page,https://www.project44.com/events/virtual-event-series-demo-1/,HTTP 404,2026-12-05T15:28:49+00:00,2026-12-05T15:28:49+00:00,0
+plex.com,page,https://www.plex.com/,robots.txt unavailable (HTTP 503) at https://www.plex.com/robots.txt,2026-12-05T15:28:51+00:00,2026-12-05T15:28:51+00:00,0
+tekion.com,page,https://tekion.com/webinars,HTTP 404,2026-12-05T15:28:53+00:00,2026-12-05T15:28:53+00:00,0
+shipbob.com,page,https://shipbob.com/webinars,HTTP 404,2026-12-05T15:28:55+00:00,2026-12-05T15:28:55+00:00,0
+servicetitan.com,page,https://servicetitan.com/webinars,HTTP 404,2026-12-05T15:28:56+00:00,2026-12-05T15:28:56+00:00,0
+plex.com,page,https://plex.com/webinars,robots.txt unavailable (HTTP 503) at https://plex.com/robots.txt,2026-12-05T15:28:59+00:00,2026-12-05T15:28:59+00:00,0
+instructure.com,page,https://instructure.com/webinars,HTTP 404,2026-12-05T15:29:01+00:00,2026-12-05T15:29:01+00:00,0
+tebra.com,page,https://tebra.com/webinars,HTTP 404,2026-12-05T15:29:02+00:00,2026-12-05T15:29:02+00:00,0
+tebra.com,page,https://www.tebra.com/webinars,HTTP 404,2026-12-05T15:29:02+00:00,2026-12-05T15:29:02+00:00,0
+karbonhq.com,page,https://karbonhq.com/webinars,HTTP 404,2026-12-05T15:29:04+00:00,2026-12-05T15:29:04+00:00,0
+plex.com,page,https://www.plex.com/resources/webinars,robots.txt unavailable (HTTP 503) at https://www.plex.com/robots.txt,2026-12-05T15:29:06+00:00,2026-12-05T15:29:06+00:00,0
+agworld.com,page,https://agworld.com/webinars,HTTP 404,2026-12-05T15:29:10+00:00,2026-12-05T15:29:10+00:00,0
+guidewire.com,sitemap_discovery,https://www.guidewire.com/,robots.txt unavailable (HTTP 429) at https://www.guidewire.com/robots.txt,2026-12-05T15:29:15+00:00,2026-12-05T15:29:15+00:00,0
+guidewire.com,page,https://www.guidewire.com/,robots.txt unavailable (HTTP 429) at https://www.guidewire.com/robots.txt,2026-12-05T15:29:22+00:00,2026-12-05T15:29:22+00:00,0
+guidewire.com,page,https://guidewire.com/webinars,robots.txt unavailable (HTTP 429) at https://guidewire.com/robots.txt,2026-12-05T15:29:30+00:00,2026-12-05T15:29:30+00:00,0
+guidewire.com,page,https://www.guidewire.com/about/events,robots.txt unavailable (HTTP 429) at https://www.guidewire.com/robots.txt,2026-12-05T15:29:38+00:00,2026-12-05T15:29:38+00:00,0
+shipbob.com,page,https://www.shipbob.com/blog-sitemap.xml,ReadTimeout: ,2026-12-05T15:29:39+00:00,2026-12-05T15:29:39+00:00,0
+proofpoint.com,page,https://www.proofpoint.com/us/resources/webinars,HTTP 403,2026-12-05T15:29:40+00:00,2026-12-05T15:29:40+00:00,0
+guidewire.com,page,https://www.guidewire.com/resources/blog/general-interest/hands-on-sustainability-how-insurers-drive-circularity-in-claims-management,robots.txt unavailable (HTTP 429) at https://www.guidewire.com/robots.txt,2026-12-05T15:29:45+00:00,2026-12-05T15:29:45+00:00,0
+shipbob.com,page,https://www.shipbob.com/uk/blog-sitemap.xml,ReadTimeout: ,2026-12-05T15:30:22+00:00,2026-12-05T15:30:22+00:00,0

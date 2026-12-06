@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webinar Market Intelligence</title>
+<style>
+:root{color-scheme:light;--ink:#142632;--muted:#526871;--paper:#f2f5f3;--line:#d8e2de;--sea:#197866;--dark:#102b2e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+header{background:var(--dark);color:white;padding:48px max(5vw,24px) 38px}header p{color:#bedbd3;margin:.55rem 0 0}h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.06;margin:0;letter-spacing:-.06em}h2,h3{line-height:1.2;letter-spacing:-.025em;margin:0 0 12px}h2{font-size:1.65rem}
+main{width:min(1500px,100%);margin:auto;padding:27px max(4vw,18px) 44px}.filters,.metrics,.grid{display:grid;gap:14px}.filters{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:18px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px}
+.panel,.metric{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;min-width:0}.metric b{display:block;color:var(--sea);font-size:2rem;line-height:1.1;margin-bottom:6px}
+label{font-weight:650;font-size:.85rem}select{display:block;background:white;border:1px solid #b6c9c1;border-radius:8px;color:var(--ink);padding:9px;margin-top:5px;width:100%;font:inherit}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th{text-align:left;color:var(--muted);font-size:.76rem}th,td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child,th:first-child{padding-left:0}td:last-child,th:last-child{padding-right:0}a{color:#076b5b;text-underline-offset:2px}a:hover{color:#0f3c30}
+p.muted,.muted{color:var(--muted);font-size:.86rem}p.muted{margin:0 0 10px}.wide{margin-bottom:18px}.scroll{overflow:auto;max-height:475px}.scroll thead{position:sticky;top:0;background:white}.numeric{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar-row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(35px,1.4fr) minmax(30px,auto);align-items:center;gap:9px;margin:6px 0;font-size:.83rem}.track{height:8px;background:#e4eeea;border-radius:30px}.bar{height:100%;border-radius:30px;background:#299782}
+button{font:inherit;cursor:pointer;border:0;padding:0;background:none;color:#076b5b;text-decoration:underline}button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #207464;outline-offset:2px}.detail-label{font-weight:650}details{margin-top:7px}summary{cursor:pointer;color:var(--muted)}.footer{margin-top:23px;color:var(--muted);font-size:.85rem}
+@media(max-width:920px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+@media(max-width:480px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.panel,.metric{padding:13px}}
+</style>
+</head>
+<body>
+<header><h1>Webinar Market Intelligence</h1><p id="subtitle"></p></header>
+<main>
+<section class="filters" aria-label="Filters">
+<label>Industry<select id="cohort"></select></label>
+<label>Subvertical<select id="subvertical"></select></label>
+<label>Company size<select id="size_segment"></select></label>
+<label>Technology<select id="technology"></select></label>
+<label>Annual webinar volume<select id="volume_segment"></select></label>
+</section>
+<section id="metrics" class="metrics" aria-label="Market metrics" aria-live="polite"></section>
+<div class="grid">
+<section class="panel"><h2>Cybersecurity</h2><p class="muted">Top 50 by verified webinars in the trailing 365 days</p><div class="scroll" id="cybersecurity"></div></section>
+<section class="panel"><h2>Vertical SaaS</h2><p class="muted">Top 50 by verified webinars in the trailing 365 days</p><div class="scroll" id="vertical_saas"></div></section>
+</div>
+<div class="grid">
+<section class="panel"><h3>Webinars per researched company</h3><p class="muted">Trailing-year observed average by subvertical</p><div id="subvertical-chart"></div></section>
+<section class="panel"><h3>Incumbent webinar platforms</h3><p class="muted">Companies with a confirmed event-platform signal. Multiple platforms per company are possible.</p><div id="platform-chart"></div></section>
+<section class="panel"><h3>Annual webinar volume</h3><p class="muted">Researched companies by verified minimum</p><div id="volume-chart"></div></section>
+<section class="panel"><h3>Evidence confidence</h3><p class="muted">Companies by evidence confidence</p><div id="confidence-chart"></div></section>
+</div>
+<section class="panel wide"><h2>Wistia opportunities</h2><p class="muted" id="market-status"></p><div class="scroll" id="opportunities"></div></section>
+<section class="panel wide"><h2>Company evidence</h2><p class="muted">Choose an account to inspect its webinar and technology records.</p><label>Company<select id="company"></select></label><div id="company-detail"></div></section>
+<p class="footer">Counts reflect visible public evidence and the crawl budget. Coverage and scoring rules are in the methodology supplied with this report.</p>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const data = JSON.parse(document.getElementById('data').textContent)
+const get = id => document.getElementById(id)
+const filters = ['cohort','subvertical','size_segment','technology','volume_segment']
+const names = {cybersecurity:'Cybersecurity', vertical_saas:'Vertical SaaS'}
+const tech = row => [...row.webinar_platforms,...row.automation,...row.video_platforms]
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const link = (url, label) => /^https?:\/\//i.test(url || '') ? '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>' : esc(label)
+const distinct = items => [...new Set(items)]
+const count = (rows, key) => Object.entries(rows.reduce((acc,row) => {
+  for(const value of [key(row)].flat()) acc[value] = (acc[value] || 0) + 1
+  return acc
+}, Object.create(null)))
+const empty = '<p class="muted">No matching records.</p>'
+function fill(id, entries, all){
+  const el = get(id), prev = el.value
+  el.replaceChildren()
+  if(all) el.add(new Option(all,''))
+  for(const [value,label] of entries) el.add(new Option(label,value))
+  if([...el.options].some(o=>o.value===prev)) el.value=prev
+}
+function table(headers, records){
+  if(!records.length) return empty
+  return '<table><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+    records.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+function bars(id, records){
+  const max = Math.max(1,...records.map(([,v])=>v))
+  get(id).innerHTML = records.length ? records.map(([label,value])=>
+    '<div class="bar-row"><span>'+esc(label)+'</span><div class="track" aria-hidden="true"><div class="bar" style="width:'+(100*value/max)+'%"></div></div><b class="numeric">'+esc(value)+'</b></div>').join('') : empty
+}
+function account(row){
+  return '<button type="button" data-domain="'+esc(row.domain)+'">'+esc(row.company)+'</button> · '+link(row.source_url,'Site')
+}
+function detail(){
+  const row = data.companies.find(r=>r.domain===get('company').value)
+  const target = get('company-detail')
+  if(!row){target.innerHTML = empty;return}
+  const records = data.webinars.filter(w=>w.company_domain===row.domain)
+    .sort((a,b)=>(b.event_date||'').localeCompare(a.event_date||''))
+  const signals = data.technology.filter(t=>t.company_domain===row.domain)
+  target.innerHTML = '<p>'+link(row.source_url,row.company)+' · '+esc(row.research_status)+' · '+esc(row.evidence_confidence)+' confidence</p>'+
+    '<div class="scroll">'+table(['Webinar','Event date','Host relationship','Evidence'],
+      records.map(w=>[link(w.source_url,w.title),esc(w.event_date||'Undated'),esc(w.host_relationship),
+      esc(w.confidence)+' · '+[w.registration_url&&link(w.registration_url,'Registration'),w.recording_url&&link(w.recording_url,'Recording'),
+        ...(w.source_urls||[]).filter(u=>u!==w.source_url).map(u=>link(u,'Additional source'))].filter(Boolean).join(' · ')]))+'</div>'+
+    '<details><summary>Technology evidence ('+signals.length+')</summary><div class="scroll">'+
+    table(['Technology','Role','Status','Detection signal'],signals.map(t=>
+      [esc(t.technology),esc(t.role),esc(t.status),link(t.source_url,t.signal)]))+'</div></details>'
+}
+function draw(){
+  const cohort = get('cohort').value
+  fill('subvertical',distinct(data.companies.filter(r=>!cohort||r.cohort===cohort).map(r=>r.subvertical)).sort().map(x=>[x,x]),'All subverticals')
+  const rows = data.companies.filter(r=>filters.every(f=>!get(f).value||(f==='technology'?tech(r).includes(get(f).value):r[f]===get(f).value)))
+  const researched = rows.filter(r=>r.research_status==='Researched')
+  const active = researched.filter(r=>r.webinars_365d>0)
+  const metrics = [
+    [rows.length,'Companies in view'],[researched.length,'Researched companies'],
+    [researched.length ? (100*active.length/researched.length).toFixed(1)+'%' : '—','Researched with trailing-year webinars'],
+    [rows.reduce((total,r)=>total+r.webinars_365d,0),'Verified trailing-year webinars']]
+  get('metrics').innerHTML = metrics.map(([n,label])=>'<div class="metric"><b>'+esc(n)+'</b>'+esc(label)+'</div>').join('')
+  for(const cohort of Object.keys(names)){
+    const top=rows.filter(r=>r.cohort===cohort&&r.webinars_365d>0).slice(0,50)
+    get(cohort).innerHTML=table(['Company','Subvertical / platform','Webinars'],top.map(r=>[
+      account(r),esc(r.subvertical)+(r.webinar_platforms.length?'<br>'+esc(r.webinar_platforms.join(', ')):''),'<b>'+r.webinars_365d+'</b>']))
+  }
+  bars('subvertical-chart',count(researched,r=>r.subvertical).map(([key,n])=>
+    [key,Number((researched.filter(r=>r.subvertical===key).reduce((total,r)=>total+r.webinars_365d,0)/n).toFixed(1))]).sort((a,b)=>b[1]-a[1]))
+  bars('platform-chart',count(rows,r=>r.webinar_platforms.filter(p=>p!=='Wistia Webinars')).sort((a,b)=>b[1]-a[1]))
+  const order=['0 observed','1–5','6–11','12–24','25–60','61–120','121+']
+  const volume=Object.fromEntries(count(researched,r=>r.volume_segment))
+  bars('volume-chart',researched.length?order.map(label=>[label,volume[label]||0]):[])
+  bars('confidence-chart',count(rows,r=>r.evidence_confidence).sort((a,b)=>b[1]-a[1]))
+  const prospects=rows.filter(r=>r.opportunity_rank).sort((a,b)=>b.opportunity_score-a.opportunity_score||b.webinars_365d-a.webinars_365d)
+  get('opportunities').innerHTML=table(['Company','Score','Annual volume','Size','Evidence','Customer status'],
+    prospects.slice(0,50).map(r=>[account(r),'<b>'+r.opportunity_score+'</b>',r.webinars_365d,esc(r.size_segment),esc(r.evidence_confidence),esc(r.wistia_customer_status)]))
+  fill('company',rows.map(r=>[r.domain,r.company]).sort((a,b)=>a[1].localeCompare(b[1])))
+  detail()
+}
+get('subtitle').textContent = 'Pilot research snapshot · '+data.asOf+' · Counts are verified minimums'
+get('market-status').textContent = data.crmApplied ? 'Accounts passed the supplied customer suppression file.' : 'Observable opportunities only. CRM suppression data was unavailable.'
+for(const f of filters.filter(f=>f!=='subvertical')){
+  const values=distinct(data.companies.flatMap(r=>f==='technology'?tech(r):[r[f]])).sort()
+  fill(f,values.map(x=>[x,names[x]||x]),'All')
+}
+for(const f of filters) get(f).addEventListener('change',draw)
+get('company').addEventListener('change',detail)
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-domain]')
+  if(!button)return
+  get('company').value=button.dataset.domain
+  detail()
+  get('company').scrollIntoView({block:'center'})
+  get('company').focus({preventScroll:true})
+})
+draw()
+</script>
+</body>
+</html>

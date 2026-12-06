@@ -1,0 +1,37 @@
+[cohorts.cybersecurity]
+target = 500
+subverticals = ["Endpoint security", "Cloud security", "Identity and access management", "Network security", "Application security", "Security operations and SIEM", "Governance, risk and compliance", "Data security", "Managed detection and response", "Threat intelligence", "Vulnerability management", "Email security", "Fraud prevention"]
+
+[cohorts.vertical_saas]
+target = 500
+subverticals = ["Construction software", "Real estate and property management", "Legal technology", "Restaurant and hospitality software", "Manufacturing software", "Logistics and supply chain software", "Automotive software", "Field service management", "Education technology", "Healthcare administration software", "Accounting practice software", "Retail and ecommerce operations", "Agriculture software", "Insurance software", "Food distribution software"]
+
+[budget]
+concurrency = 10
+per_host_seconds = 0.65
+pages_per_company = 18
+requests = 1500
+searches = 0
+searches_per_company = 5
+render_pages = 0
+max_bytes = 3000000
+cache_days = 7
+refresh_days = 7
+retries = 2
+timeout = 12
+lookback_days = 550
+
+[search]
+provider = "brave"
+key_env = "BRAVE_SEARCH_API_KEY"
+webinars = true
+discovery = true
+
+[scoring]
+frequency = 30
+fragmentation = 20
+displacement = 15
+compatibility = 10
+repurposing = 10
+fit = 10
+signals = 5
